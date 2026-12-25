@@ -34,8 +34,9 @@ h1{margin:0;font-size:clamp(28px,7vw,54px);font-style:italic}
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),R=Math.random,H=Math.hypot,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FORM=[[.03,.5],[.21,.14],[.17,.38],[.17,.62],[.21,.86],[.43,.24],[.38,.5],[.43,.76],[.67,.16],[.73,.5],[.67,.84]],SKIN=['#f1c9a5','#d9a074','#a9714b','#754a30','#e8b58f'],HAIR=['#221a14','#5b3a20','#d8b35a','#111','#9b4a22'];
 let W=960,cam=525,P=[],B,M=[null,null],C=[{x:0,y:0},{x:0,y:0}],online=false,wn=0,net,aim,mode='menu',side=0,len=4,half=1,clock=0,score=[0,0],dead=null,msg='',msgT=0,off=[],t=0,joy={x:0,y:0},keys={},sprint=false;
-let cfg={T:[{n:'RED',c:'#e12d39',c2:'#ffffff',s:0},{n:'BLUE',c:'#1667e0',c2:'#ffffff',s:0}],lvl:1,snd:1};
+let cfg={T:[{n:'TEAM 1',c:'#e12d39',c2:'#ffffff',s:0},{n:'TEAM 2',c:'#1667e0',c2:'#ffffff',s:0}],lvl:1,snd:1};
 try{Object.assign(cfg,JSON.parse(localStorage.rvb))}catch(e){}
+cfg.T.forEach((v,i)=>{if(v.n==['RED','BLUE'][i])v.n='TEAM '+(i+1)});
 const T=cfg.T,save=()=>{try{localStorage.rvb=JSON.stringify(cfg)}catch(e){}},iq=p=>hum(p.t)?1:[.6,1,1.45][cfg.lvl];
 let AC,crowd;
 function audio(){try{if(AC)return AC.resume();AC=new(window.AudioContext||window.webkitAudioContext)();const b=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=R()*2-1;const s=AC.createBufferSource(),f=AC.createBiquadFilter();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=600;f.Q.value=.6;crowd=AC.createGain();crowd.gain.value=0;s.connect(f).connect(crowd).connect(AC.destination);s.start()}catch(e){}}
